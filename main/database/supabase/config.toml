@@ -1,0 +1,13 @@
+project_id = "dvaecbtxukiikbodednx"
+
+[functions.legal-assistant]
+verify_jwt = false
+
+[functions.send-otp]
+verify_jwt = false
+
+[functions.verify-otp]
+verify_jwt = false
+
+[functions.admin-lookup-user]
+verify_jwt = false

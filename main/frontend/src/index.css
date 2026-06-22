@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 18% 7%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 17% 10%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 17% 10%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 0 84% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 168 84% 42%;
+    --secondary-foreground: 220 18% 7%;
+
+    --muted: 220 14% 16%;
+    --muted-foreground: 215 14% 55%;
+
+    --accent: 220 14% 14%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 18%;
+    --input: 220 13% 18%;
+    --ring: 0 84% 60%;
+
+    --radius: 0.625rem;
+
+    /* Custom tokens - Civic Tech */
+    --emergency: 0 84% 60%;
+    --trust: 168 84% 42%;
+    --trust-blue: 217 91% 60%;
+    --surface: 220 17% 10%;
+    --surface-elevated: 220 14% 13%;
+
+    /* Gradients */
+    --gradient-emergency: linear-gradient(135deg, hsl(0 84% 60%) 0%, hsl(0 70% 48%) 100%);
+    --gradient-trust: linear-gradient(135deg, hsl(168 84% 42%) 0%, hsl(175 75% 35%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(220 18% 7%) 0%, hsl(220 20% 4%) 100%);
+    --gradient-glow-emergency: radial-gradient(ellipse at center, hsl(0 84% 60% / 0.12) 0%, transparent 70%);
+    --gradient-glow-trust: radial-gradient(ellipse at center, hsl(168 84% 42% / 0.08) 0%, transparent 70%);
+    --gradient-mesh: radial-gradient(at 40% 20%, hsl(0 84% 60% / 0.06) 0px, transparent 50%),
+                     radial-gradient(at 80% 80%, hsl(168 84% 42% / 0.04) 0px, transparent 50%),
+                     radial-gradient(at 0% 100%, hsl(217 91% 60% / 0.03) 0px, transparent 50%);
+
+    /* Shadows */
+    --shadow-xs: 0 1px 2px hsl(0 0% 0% / 0.25);
+    --shadow-sm: 0 2px 6px hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 12px hsl(0 0% 0% / 0.35);
+    --shadow-lg: 0 8px 24px hsl(0 0% 0% / 0.4);
+    --shadow-xl: 0 16px 48px hsl(0 0% 0% / 0.5);
+    --shadow-emergency: 0 4px 20px hsl(0 84% 60% / 0.25);
+    --shadow-trust: 0 4px 20px hsl(168 84% 42% / 0.2);
+
+    --sidebar-background: 220 17% 9%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 0 84% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 13%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 220 13% 16%;
+    --sidebar-ring: 0 84% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+@layer utilities {
+  .text-gradient-emergency {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-emergency);
+  }
+
+  .text-gradient-trust {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-trust);
+  }
+
+  .glow-emergency {
+    box-shadow: var(--shadow-emergency);
+  }
+
+  .glow-trust {
+    box-shadow: var(--shadow-trust);
+  }
+
+  .bg-mesh {
+    background-image: var(--gradient-mesh);
+  }
+
+  .glass {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .card-hover {
+    @apply transition-all duration-200;
+  }
+
+  .card-hover:hover {
+    @apply border-muted-foreground/30 shadow-md;
+    transform: translateY(-1px);
+  }
+}

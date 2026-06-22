@@ -1,0 +1,17 @@
+{
+  "name": "isatark-backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "monitor": "node monitor.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.93.3",
+    "dotenv": "^16.6.1",
+    "twilio": "^5.8.2"
+  }
+}
+
